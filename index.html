@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Notes App</title>
+
+    <style>
+      /* === RESET DAN GLOBAL === */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .body {
+        font-family: "Fira Code", monospace;
+        background-color: #f3f3f3;
+        color: #222;
+        line-height: 1.6;
+      }
+
+      .main {
+        max-width: 960px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
+
+      /* === HEADER DAN NAVIGASI === */
+      .header {
+        background-color: #1e1e1e;
+        color: #fdfdfd;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: auto;
+        padding: 1.2rem 2rem;
+      }
+
+      .nav-title {
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: #ddd;
+        font-weight: 500;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #fff;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 50%;
+        background-color: #fff;
+        transition: all 0.3s ease-in-out;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+        left: 0;
+      }
+
+      /* === SECTION === */
+      .section {
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e5e5e5;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #1e1e1e;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #222;
+        display: inline-block;
+        padding-bottom: 0.3rem;
+      }
+
+      /* === FORM === */
+      .form-label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #333;
+      }
+
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 0.9rem;
+        font-size: 1rem;
+        font-family: "Fira Code", monospace;
+        margin-bottom: 1.2rem;
+        background: #f9f9f9;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .form-input:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: #000;
+        box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .button {
+        background-color: #222;
+        color: #fff;
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .button:hover {
+        background-color: #333;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      /* === CATATAN (NOTE CARD) === */
+      .note {
+        background: #f6f6f6;
+        border-left: 4px solid #222;
+        padding: 1rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        position: relative;
+      }
+
+      .note:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .note-title {
+        color: #111;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .delete-btn {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        background: #ff4d4d;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 0.3rem 0.6rem;
+        cursor: pointer;
+        font-size: 0.8rem;
+      }
+
+      .delete-btn:hover {
+        background: #cc0000;
+      }
+
+      /* === TENTANG === */
+      .tentang strong {
+        color: #111;
+      }
+
+      .tentang em {
+        color: #555;
+      }
+
+      /* === FOOTER === */
+      .footer {
+        background-color: #1e1e1e;
+        color: #eee;
+        text-align: center;
+        padding: 1.2rem 0;
+        font-size: 0.9rem;
+        letter-spacing: 0.5px;
+      }
+
+      /* === RESPONSIVE DESIGN === */
+      @media (max-width: 768px) {
+        .nav {
+          flex-direction: column;
+          padding: 1rem 1.5rem;
+        }
+
+        .nav-list {
+          justify-content: center;
+          gap: 0.8rem;
+          width: 100%;
+          margin-top: 1rem;
+        }
+
+        .main {
+          padding: 0 1rem;
+        }
+
+        .section {
+          padding: 1.5rem;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-title {
+          font-size: 1.3rem;
+        }
+
+        .section-title {
+          font-size: 1.3rem;
+        }
+
+        .note {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="body">
+    <!-- Navigasi -->
+    <header class="header">
+      <nav class="nav">
+        <h1 class="nav-title">My Notes</h1>
+        <ul class="nav-list">
+          <li><a href="#buat-catatan" class="nav-link">Buat Catatan</a></li>
+          <li><a href="#daftar-catatan" class="nav-link">Daftar Catatan</a></li>
+          <li><a href="#tentang" class="nav-link">Tentang</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="main">
+      <!-- Buat Catatan -->
+      <section class="section buat-catatan" id="buat-catatan">
+        <h2 class="section-title">Buat Catatan Baru</h2>
+        <form class="form" id="noteForm">
+          <label for="judul" class="form-label">Judul:</label>
+          <input
+            type="text"
+            id="judul"
+            class="form-input"
+            placeholder="Masukkan judul catatan"
+            required
+          />
+
+          <label for="isi" class="form-label">Isi Catatan:</label>
+          <textarea
+            id="isi"
+            class="form-textarea"
+            rows="5"
+            placeholder="Tulis catatanmu di sini..."
+            required
+          ></textarea>
+
+          <button type="submit" class="button">Simpan</button>
+        </form>
+      </section>
+
+      <!-- Daftar Catatan -->
+      <section class="section daftar-catatan" id="daftar-catatan">
+        <h2 class="section-title">Daftar Catatan</h2>
+        <div id="notesContainer">
+          <!-- Notes will be rendered here dynamically -->
+        </div>
+      </section>
+
+      <!-- Tentang -->
+      <section class="section tentang" id="tentang">
+        <h2 class="section-title">Tentang Aplikasi</h2>
+        <p>
+          <strong>My Notes App</strong> adalah aplikasi sederhana berbasis web
+          untuk mencatat ide, tugas, atau rencana harian. Pada versi ini, kamu
+          dapat menulis dan melihat daftar catatan secara manual. Nantinya,
+          aplikasi ini akan dikembangkan menggunakan CSS dan JavaScript agar
+          lebih interaktif, misalnya, tombol <em>Simpan</em> akan menambahkan
+          catatan baru secara otomatis.
+        </p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 My Notes App</p>
+    </footer>
+
+    <script>
+      // Load notes from localStorage
+      let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+      // Render notes
+      function renderNotes() {
+        const container = document.getElementById('notesContainer');
+        container.innerHTML = '';
+        notes.forEach((note, index) => {
+          const noteElement = document.createElement('article');
+          noteElement.className = 'note';
+          noteElement.innerHTML = `
+            <h3 class="note-title">${note.title}</h3>
+            <p>${note.content}</p>
+            <button class="delete-btn" onclick="deleteNote(${index})">Hapus</button>
+          `;
+          container.appendChild(noteElement);
+        });
+      }
+
+      // Add new note
+      document.getElementById('noteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const title = document.getElementById('judul').value.trim();
+        const content = document.getElementById('isi').value.trim();
+        if (title && content) {
+          notes.push({ title, content });
+          localStorage.setItem('notes', JSON.stringify(notes));
+          document.getElementById('judul').value = '';
+          document.getElementById('isi').value = '';
+          renderNotes();
+        }
+      });
+
+      // Delete note
+      function deleteNote(index) {
+        notes.splice(index, 1);
+        localStorage.setItem('notes', JSON.stringify(notes));
+        renderNotes();
+      }
+
+      // Initial render
+      renderNotes();
+    </script>
+  </body>
+</html>
