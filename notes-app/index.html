@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تطبيق ملاحظاتي الخاص</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="body">
+    <!-- شريط التنقل -->
+    <header class="header">
+      <nav class="nav">
+        <h1 class="nav-title">📝 ملاحظاتي الخاصة</h1>
+        <ul class="nav-list">
+          <li><a href="#buat-catatan" class="nav-link">إنشاء ملاحظة</a></li>
+          <li><a href="#daftar-catatan" class="nav-link">قائمة الملاحظات</a></li>
+          <li><a href="#tentang" class="nav-link">حول التطبيق</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+      <!-- إحصائيات سريعة -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-info">
+            <h3 class="stat-number" id="total-notes">0</h3>
+            <p class="stat-label">إجمالي الملاحظات</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <h3 class="stat-number" id="important-notes">0</h3>
+            <p class="stat-label">ملاحظات مهمة</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎨</div>
+          <div class="stat-info">
+            <h3 class="stat-number" id="categories-count">0</h3>
+            <p class="stat-label">التصنيفات</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- إنشاء ملاحظة جديدة -->
+      <section class="section buat-catatan" id="buat-catatan">
+        <h2 class="section-title">✨ إنشاء ملاحظة جديدة</h2>
+        <form class="form" id="note-form">
+          <div class="form-group">
+            <label for="judul" class="form-label">العنوان:</label>
+            <input
+              type="text"
+              id="judul"
+              class="form-input"
+              placeholder="أدخل عنوان الملاحظة"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category" class="form-label">التصنيف:</label>
+            <select id="category" class="form-input">
+              <option value="عام">عام</option>
+              <option value="عمل">عمل</option>
+              <option value="دراسة">دراسة</option>
+              <option value="شخصي">شخصي</option>
+              <option value="أفكار">أفكار</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="color" class="form-label">اللون:</label>
+            <div class="color-picker">
+              <input type="radio" name="color" value="#3b82f6" id="color1" checked />
+              <label for="color1" class="color-option" style="background-color: #3b82f6"></label>
+              
+              <input type="radio" name="color" value="#8b5cf6" id="color2" />
+              <label for="color2" class="color-option" style="background-color: #8b5cf6"></label>
+              
+              <input type="radio" name="color" value="#10b981" id="color3" />
+              <label for="color3" class="color-option" style="background-color: #10b981"></label>
+              
+              <input type="radio" name="color" value="#f59e0b" id="color4" />
+              <label for="color4" class="color-option" style="background-color: #f59e0b"></label>
+              
+              <input type="radio" name="color" value="#ef4444" id="color5" />
+              <label for="color5" class="color-option" style="background-color: #ef4444"></label>
+              
+              <input type="radio" name="color" value="#ec4899" id="color6" />
+              <label for="color6" class="color-option" style="background-color: #ec4899"></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="isi" class="form-label">محتوى الملاحظة:</label>
+            <textarea
+              id="isi"
+              class="form-textarea"
+              rows="5"
+              placeholder="اكتب ملاحظتك هنا..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="important" class="form-checkbox" />
+            <label for="important" class="checkbox-label">⭐ ملاحظة مهمة</label>
+          </div>
+
+          <button type="submit" class="button button-primary">
+            <span class="button-icon">💾</span>
+            حفظ الملاحظة
+          </button>
+        </form>
+      </section>
+
+      <!-- فلترة وبحث -->
+      <section class="filter-section">
+        <div class="search-box">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="🔍 ابحث في ملاحظاتك..."
+          />
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">الكل</button>
+          <button class="filter-btn" data-filter="عام">عام</button>
+          <button class="filter-btn" data-filter="عمل">عمل</button>
+          <button class="filter-btn" data-filter="دراسة">دراسة</button>
+          <button class="filter-btn" data-filter="شخصي">شخصي</button>
+          <button class="filter-btn" data-filter="أفكار">أفكار</button>
+          <button class="filter-btn" data-filter="important">⭐ مهم</button>
+        </div>
+      </section>
+
+      <!-- قائمة الملاحظات -->
+      <section class="section daftar-catatan" id="daftar-catatan">
+        <div class="section-header">
+          <h2 class="section-title">📚 قائمة الملاحظات</h2>
+          <button class="button button-secondary" id="clear-all">
+            🗑️ حذف الكل
+          </button>
+        </div>
+        <div id="notes-container" class="notes-grid">
+          <!-- الملاحظات ستظهر هنا -->
+          <div class="empty-state">
+            <div class="empty-icon">📝</div>
+            <h3>لا توجد ملاحظات بعد</h3>
+            <p>ابدأ بإنشاء ملاحظتك الأولى!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- حول التطبيق -->
+      <section class="section tentang" id="tentang">
+        <h2 class="section-title">ℹ️ حول التطبيق</h2>
+        <div class="about-content">
+          <p>
+            <strong>تطبيق ملاحظاتي الخاص</strong> هو تطبيق ويب تفاعلي متطور لإدارة ملاحظاتك اليومية.
+          </p>
+          <h3>✨ المميزات:</h3>
+          <ul class="features-list">
+            <li>✅ إنشاء وحفظ ملاحظات غير محدودة</li>
+            <li>🎨 اختيار ألوان مخصصة لكل ملاحظة</li>
+            <li>📂 تصنيف الملاحظات حسب الفئات</li>
+            <li>⭐ تمييز الملاحظات المهمة</li>
+            <li>🔍 البحث السريع في الملاحظات</li>
+            <li>🗑️ حذف وتعديل الملاحظات</li>
+            <li>💾 حفظ تلقائي في المتصفح</li>
+            <li>📱 تصميم متجاوب لجميع الأجهزة</li>
+            <li>🌙 واجهة عصرية وسهلة الاستخدام</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+      <p>© 2025 تطبيق ملاحظاتي الخاص - صُمم بـ ❤️</p>
+    </footer>
+
+    <!-- نافذة التعديل المنبثقة -->
+    <div id="edit-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>✏️ تعديل الملاحظة</h2>
+          <button class="modal-close" id="close-modal">&times;</button>
+        </div>
+        <form id="edit-form">
+          <input type="hidden" id="edit-id" />
+          <div class="form-group">
+            <label for="edit-judul" class="form-label">العنوان:</label>
+            <input type="text" id="edit-judul" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-category" class="form-label">التصنيف:</label>
+            <select id="edit-category" class="form-input">
+              <option value="عام">عام</option>
+              <option value="عمل">عمل</option>
+              <option value="دراسة">دراسة</option>
+              <option value="شخصي">شخصي</option>
+              <option value="أفكار">أفكار</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-isi" class="form-label">المحتوى:</label>
+            <textarea id="edit-isi" class="form-textarea" rows="5" required></textarea>
+          </div>
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="edit-important" class="form-checkbox" />
+            <label for="edit-important" class="checkbox-label">⭐ ملاحظة مهمة</label>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="button button-primary">حفظ التغييرات</button>
+            <button type="button" class="button button-secondary" id="cancel-edit">إلغاء</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
